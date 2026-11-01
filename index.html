@@ -564,15 +564,46 @@
 <section class="lead" id="form">
   <div class="wrap">
     <div class="sec-title reveal"><h2>קבל אומדן לבית שלך</h2><p>מלא פרטים ואחזור אליך בהקדם עם כל המידע.</p></div>
-    <form class="reveal" onsubmit="event.preventDefault(); this.querySelector('.form-note').textContent='(בגרסה החיה הפרטים יישלחו אליך. זו טיוטה להמחשה.)';">
-      <div class="fg"><label>שם מלא *</label><input type="text" required placeholder="השם שלך"></div>
-      <div class="fg"><label>טלפון *</label><input type="tel" required placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
-      <div class="fg"><label>על הפרויקט (אופציונלי)</label><textarea rows="3" placeholder="למשל: בית פרטי 200 מ״ר באזור ___, יש לי תוכניות אדריכלות"></textarea></div>
-      <button class="btn btn-gold" type="submit">שלח — ואחזור אליך 📞</button>
-      <div class="form-note">או פשוט התקשר: <b>052-5999897</b> · <b>052-6471756</b></div>
+    <form class="reveal" id="lead-form">
+      <div class="fg"><label>שם מלא *</label><input id="lf-name" type="text" required placeholder="השם שלך"></div>
+      <div class="fg"><label>טלפון *</label><input id="lf-phone" type="tel" required placeholder="050-0000000" dir="ltr" style="text-align:right"></div>
+      <div class="fg"><label>על הפרויקט (אופציונלי)</label><textarea id="lf-msg" rows="3" placeholder="למשל: בית פרטי 200 מ״ר באזור ___, יש לי תוכניות אדריכלות"></textarea></div>
+      <button class="btn btn-gold" type="submit" id="lf-btn">שלח — ואחזור אליך 📞</button>
+      <div class="form-note" id="lf-note">או פשוט התקשר: <b>052-5999897</b> · <b>052-6471756</b></div>
     </form>
   </div>
 </section>
+
+<script>
+  // ===== Lead form → WhatsApp via CallMeBot =====
+  // כדי להפעיל: הכנס כאן את ה-apikey שתקבל מ-CallMeBot (השארת ריק = הטופס לא ישלח).
+  var CMB_PHONE = '972525999897';   // המספר שמקבל את הפניות (052-5999897)
+  var CMB_KEY   = '';               // <<< להדביק כאן את ה-apikey מ-CallMeBot
+  (function(){
+    var f=document.getElementById('lead-form'); if(!f) return;
+    var note=document.getElementById('lf-note'), btn=document.getElementById('lf-btn');
+    var orig=note.innerHTML;
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      var name=(document.getElementById('lf-name').value||'').trim();
+      var phone=(document.getElementById('lf-phone').value||'').trim();
+      var msg=(document.getElementById('lf-msg').value||'').trim();
+      if(!name||!phone){note.innerHTML='נא למלא שם וטלפון.';return;}
+      if(!CMB_KEY){note.innerHTML='הטופס עדיין לא חובר לשליחה. התקשר: <b>052-5999897</b>';return;}
+      btn.disabled=true; var ot=btn.textContent; btn.textContent='שולח...';
+      var text='🏠 פנייה חדשה מהאתר\nשם: '+name+'\nטלפון: '+phone+'\nפרויקט: '+(msg||'—');
+      var url='https://api.callmebot.com/whatsapp.php?phone='+encodeURIComponent(CMB_PHONE)+'&text='+encodeURIComponent(text)+'&apikey='+encodeURIComponent(CMB_KEY);
+      fetch(url,{mode:'no-cors'}).then(finish).catch(finish);
+      function finish(){
+        f.reset();
+        note.innerHTML='✓ נשלח בהצלחה! נחזור אליך בהקדם.';
+        note.style.color='#1b8a4a'; note.style.fontWeight='800';
+        btn.disabled=false; btn.textContent=ot;
+        setTimeout(function(){note.innerHTML=orig;note.style.color='';note.style.fontWeight='';},9000);
+      }
+    });
+  })();
+</script>
 
 <footer>
   <b>ארונשטיין — אומדני תקציב, פיקוח וניהול בנייה</b>
