@@ -336,6 +336,12 @@
   footer b{color:#fff;font-size:16px}
   footer .fl{margin-top:12px}
   footer a{color:var(--gold);font-weight:700}
+  .ft-ig{display:inline-flex;align-items:center;gap:8px}
+  .ft-ig svg{width:22px;height:22px}
+  .hd-ig{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(45deg,#f09433,#dc2743 50%,#bc1888);color:#fff;flex:none}
+  .hd-ig svg{width:20px;height:20px}
+  .hd-wa{flex:none}
+  @media(max-width:760px){.hd-phone{display:none}.hd-actions{gap:8px}.hd-actions .hd-sys{white-space:nowrap;font-size:12px;padding:10px 9px}}
 
   .float{position:fixed;bottom:22px;left:22px;z-index:60;display:flex;flex-direction:column;gap:12px}
   .float a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 22px rgba(0,0,0,.28);transition:transform .2s}
@@ -456,6 +462,7 @@
       <a href="#about">קצת עלינו</a>
     </nav>
     <div class="hd-actions">
+      <a class="hd-ig" href="https://www.instagram.com/idoaronstein/" target="_blank" rel="noopener" title="אינסטגרם" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg></a>
       <a class="hd-wa" href="https://wa.me/972525999897" target="_blank" rel="noopener" title="וואטסאפ" aria-label="וואטסאפ"><svg viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16.004 0h-.008C7.174 0 .01 7.163.01 16c0 3.504 1.13 6.75 3.05 9.383L1.06 31.15l5.96-1.906A15.9 15.9 0 0 0 16.004 32C24.83 32 32 24.837 32 16S24.83 0 16.004 0zm9.31 22.594c-.386 1.09-1.92 1.995-3.144 2.26-.836.178-1.928.32-5.604-1.204-4.7-1.948-7.726-6.724-7.962-7.034-.226-.31-1.9-2.53-1.9-4.826s1.204-3.42 1.63-3.89c.35-.386.928-.562 1.482-.562.18 0 .34.01.486.016.426.018.64.043.92.714.35.84 1.198 2.94 1.298 3.152.104.212.174.46.034.77-.13.31-.24.446-.454.687-.216.24-.408.426-.626.687-.198.226-.42.47-.18.884.24.406 1.07 1.764 2.296 2.858 1.582 1.41 2.86 1.844 3.32 2.036.34.14.744.106 1.002-.16.328-.34.732-.906 1.144-1.464.29-.4.658-.45 1.044-.31.393.13 2.484 1.17 2.91 1.383.426.212.708.315.812.49.104.178.104 1.02-.282 2.11z"/></svg></a>
       <a class="hd-phone" href="tel:052-5999897"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.18z"/></svg><span>052-5999897</span></a>
       <a class="hd-sys" href="https://atlassahar14-lang.github.io/aronstein-pikuach/" onclick="try{sessionStorage.setItem('aronstein_sys_entry','1')}catch(e){}">כניסה למערכת</a>
@@ -601,6 +608,7 @@
 <footer>
   <b>ארונשטיין | אומדני תקציב, פיקוח וניהול בנייה</b>
   <div class="fl">📞 052-5999897 · 052-6471756</div>
+  <div class="fl"><a class="ft-ig" href="https://www.instagram.com/idoaronstein/" target="_blank" rel="noopener" title="אינסטגרם" aria-label="אינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>עקבו אחרינו באינסטגרם</a></div>
   <div class="fl"><a href="https://atlassahar14-lang.github.io/aronstein-pikuach/" onclick="try{sessionStorage.setItem('aronstein_sys_entry','1')}catch(e){}">כניסה למערכת הניהול ←</a></div>
   <div class="fl" style="opacity:.5;font-size:12px;margin-top:4px"><span class="admin-link" id="admin-open">ניהול גלריית פרויקטים</span></div>
 </footer>
