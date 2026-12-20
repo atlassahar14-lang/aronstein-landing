@@ -156,3 +156,5 @@ nav.top a{padding:10px 0;border-bottom:1.5px solid transparent;transition:border
 @keyframes si{from{opacity:0;transform:translateY(10px)}}@keyframes sb{from{transform:scaleX(0)}}@keyframes so{to{opacity:0;visibility:hidden}}
 .locked #splash{display:none}
 @media(max-width:820px){.name{gap:10px}.name img{height:42px}}
+.legal{padding-left:110px}@media(max-width:820px){.legal{padding-left:24px}}
+.ig{width:44px;height:44px;display:grid;place-items:center;transition:opacity .2s}.ig:hover{opacity:.65}.ig svg{width:27px}.right:has(.ig){gap:16px}
