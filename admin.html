@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ניהול פרויקטים | ארונשטיין</title>
+<link rel="stylesheet" href="style.css"><script src="gate.js"></script>
+</head><body class="inner">
+<header class="on"><div class="bar"><a class="name" href="./">ארונשטיין</a><div class="right"><a class="back" href="./">חזרה לאתר</a></div></div></header>
+<main class="wrap adm"><h1>ניהול פרויקטים</h1>
+<form id="login" hidden><div class="f"><label for="em">אימייל</label><input id="em" type="email" autocomplete="username" dir="ltr"></div><div class="f"><label for="pw">סיסמה</label><input id="pw" type="password" autocomplete="current-password" dir="ltr"></div><button class="send">כניסה</button></form>
+<div id="in" hidden>
+<form id="add"><div class="f"><label for="nm">יישוב, זה מה שרואים באתר</label><input id="nm"></div><div class="f"><label for="ds">משפט על הבית, לא חובה</label><input id="ds"></div><div class="f"><label for="fl">תמונות. הראשונה היא התמונה הראשית</label><input id="fl" type="file" accept="image/*" multiple></div><button class="send">פרסום באתר</button></form>
+<h2>פרויקטים באתר</h2><div id="list"></div><button class="lnk" id="out">התנתקות</button></div>
+<p id="msg" role="status"></p></main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/+esm';
+const SB_URL='https://knbbbrnwzbkywkrcponi.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtuYmJicm53emJreXdrcmNwb25pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2ODg2MjksImV4cCI6MjA5NjI2NDYyOX0.FQ34u5GL47EemB3ibmZ5EP5mkoSdivvoxPVVRpxZYxw';
+const sb = createClient(SB_URL, SB_KEY), $ = id => document.getElementById(id);
+const say = t => { $('msg').textContent = t; };
+async function view() {
+  const { data } = await sb.auth.getUser();
+  const ok = !!(data && data.user);
+  $('login').hidden = ok; $('in').hidden = !ok;
+  if (ok) list();
+}
+$('login').onsubmit = async e => {
+  e.preventDefault(); say('מתחבר...');
+  const { error } = await sb.auth.signInWithPassword({ email: $('em').value.trim(), password: $('pw').value });
+  say(error ? 'הכניסה לא הצליחה. בדוק אימייל וסיסמה.' : ''); if (!error) view();
+};
+$('out').onclick = async () => { await sb.auth.signOut(); view(); };
+// Shrinks a phone photo to 2000px and drops the hidden location data stored in it
+async function shrink(file) {
+  const b = await createImageBitmap(file), k = Math.min(1, 2000 / Math.max(b.width, b.height));
+  const c = document.createElement('canvas'); c.width = Math.round(b.width * k); c.height = Math.round(b.height * k);
+  c.getContext('2d').drawImage(b, 0, 0, c.width, c.height);
+  return new Promise((ok, no) => c.toBlob(x => x ? ok(x) : no(Error('לא הצלחתי לקרוא את התמונה ' + file.name)), 'image/jpeg', .84));
+}
+$('add').onsubmit = async e => {
+  e.preventDefault();
+  const name = $('nm').value.trim(), files = [...$('fl').files], btn = e.target.querySelector('.send');
+  if (!name || !files.length) { say('צריך יישוב ולפחות תמונה אחת.'); return; }
+  btn.disabled = true;
+  try {
+    const urls = [];
+    for (let i = 0; i < files.length; i++) {
+      say('מעלה תמונה ' + (i + 1) + ' מתוך ' + files.length);
+      const path = 'landing/' + Date.now() + '-' + i + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+      const up = await sb.storage.from('media').upload(path, await shrink(files[i]), { cacheControl: '31536000', contentType: 'image/jpeg' });
+      if (up.error) throw up.error;
+      urls.push(sb.storage.from('media').getPublicUrl(path).data.publicUrl);
+    }
+    const r = await sb.from('landing_projects').insert({ name, location: name, description: $('ds').value.trim(), images: urls });
+    if (r.error) throw r.error;
+    e.target.reset(); say('הפרויקט באתר.'); list();
+  } catch (x) { say('לא הצליח: ' + (x.message || x)); }
+  btn.disabled = false;
+};
+async function list() {
+  const { data, error } = await sb.from('landing_projects').select('*').order('created_at', { ascending: false });
+  const box = $('list'); box.textContent = '';
+  if (error) { say('לא הצלחתי לטעון את הרשימה.'); return; }
+  if (!data.length) { box.textContent = 'אין עדיין פרויקטים.'; return; }
+  for (const p of data) {
+    const r = document.createElement('div'), im = document.createElement('img'), b = document.createElement('b'), d = document.createElement('button');
+    r.className = 'row'; im.src = (p.images || [])[0] || ''; im.alt = ''; b.textContent = p.name; d.textContent = 'מחיקה';
+    d.onclick = async () => {
+      if (!confirm('למחוק את ' + p.name + ' מהאתר?')) return;
+      const x = await sb.from('landing_projects').delete().eq('id', p.id);
+      say(x.error ? 'המחיקה לא הצליחה.' : 'נמחק.'); list();
+    };
+    r.append(im, b, d); box.append(r);
+  }
+}
+view();
+</script></body></html>
