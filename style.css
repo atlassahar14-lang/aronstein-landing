@@ -37,7 +37,6 @@ header.on{background:#151515}
 .bar{display:flex;align-items:center;justify-content:space-between;height:76px;padding:0 40px}
 .name{font-size:25px;font-weight:700;letter-spacing:.01em}
 .right{display:flex;align-items:center;gap:26px}
-.tel{font-size:17px;direction:ltr}
 .burger{width:44px;height:44px;display:grid;place-content:center;gap:7px}
 .burger i{display:block;width:28px;height:2px;background:currentColor}
 .hero{position:relative;height:100vh;height:100svh;min-height:520px;overflow:hidden;background:#1b211c;color:#fff}
@@ -48,16 +47,16 @@ header.on{background:#151515}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0,rgba(0,0,0,0) 24%,rgba(0,0,0,.06) 42%,rgba(0,0,0,.66) 100%)}
 .ht{position:absolute;z-index:2;right:56px;bottom:76px}
-h1{font-size:clamp(52px,7.4vw,118px);font-weight:700;line-height:1;letter-spacing:-.025em}
+h1{font-size:clamp(34px,3.5vw,54px);font-weight:500;line-height:1.2;letter-spacing:-.005em}
 .ctl{position:absolute;z-index:3;left:56px;bottom:82px;display:flex;align-items:center;gap:20px;font-size:15px}
 .ctl button{width:44px;height:44px;display:grid;place-items:center}
 .ctl svg{width:17px;height:17px;fill:currentColor}
-.about{display:grid;grid-template-columns:5fr 7fr;gap:88px;align-items:center;padding-top:136px;padding-bottom:136px}
+.about{display:grid;grid-template-columns:5fr 7fr;gap:88px;align-items:center;padding-top:0;padding-bottom:136px}
 .about p{margin-top:24px;font-size:22px;max-width:21em}
 .lnk{display:inline-block;margin-top:34px;font-weight:700;border-bottom:1.5px solid #141414;padding-bottom:4px;transition:opacity .2s}
 .lnk:hover{opacity:.6}
 .about img{width:100%;aspect-ratio:3/2;object-fit:cover}
-.do{display:grid;grid-template-columns:7fr 5fr;gap:88px;align-items:center;padding-bottom:136px}
+.do{display:grid;grid-template-columns:7fr 5fr;gap:88px;align-items:center;padding-top:136px;padding-bottom:136px}
 .pic{position:relative;aspect-ratio:6/5;overflow:hidden;background:#ddd}
 .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
 .pic img.a{opacity:1}
@@ -69,7 +68,7 @@ h1{font-size:clamp(52px,7.4vw,118px);font-weight:700;line-height:1;letter-spacin
 .band{position:relative;height:76vh;min-height:420px;color:#fff;background:#222}
 .band img{width:100%;height:100%;object-fit:cover}
 .band:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.band p{position:absolute;z-index:2;right:56px;bottom:64px;font-size:clamp(38px,5vw,76px);font-weight:700;line-height:1.05;letter-spacing:-.02em}
+.band p{position:absolute;z-index:2;right:56px;bottom:64px;font-size:clamp(34px,3.5vw,54px);font-weight:500;line-height:1.2;letter-spacing:-.005em}
 .proj{padding-top:136px;padding-bottom:136px}
 .ph{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:40px;gap:20px}
 .ph span{color:#5c5c5c}
@@ -109,8 +108,8 @@ dialog{border:0;max-width:none;max-height:none;color:inherit}
 #box svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media(max-width:820px){
  body{font-size:18px}.wrap{padding:0 24px}h2{font-size:36px}
- .bar{height:66px;padding:0 24px}.burger{margin-left:-8px}.tel{display:none}
- .ht{right:24px;left:24px;bottom:92px}h1{font-size:clamp(50px,15.5vw,76px)}
+ .bar{height:66px;padding:0 24px}.burger{margin-left:-8px}
+ .ht{right:24px;left:24px;bottom:92px}
  .ctl{left:24px;right:24px;bottom:26px;justify-content:space-between}.ctl button{margin-left:-14px}
  .about,.do,.contact{grid-template-columns:minmax(0,1fr);gap:40px;padding-top:84px;padding-bottom:0}
  .about p{font-size:20px}.about img,.pic,.band{width:100vw;max-width:none;margin-right:-24px}.band{margin:84px 0 0;height:66vh}
@@ -119,7 +118,7 @@ dialog{border:0;max-width:none;max-height:none;color:inherit}
  .proj{padding-top:84px;padding-bottom:0}.ph{display:block;margin-bottom:26px}
  .grid{grid-template-columns:1fr 1fr;gap:8px;margin:0 -24px}.grid button,.grid button.w{grid-column:span 1;aspect-ratio:1}.grid button.w{grid-column:1/-1;aspect-ratio:4/3}
  .grid button:last-child{grid-column:1/-1;aspect-ratio:2/1}
- .contact{padding-bottom:72px}.ht h1{font-size:clamp(44px,14.9vw,92px)}form{grid-template-columns:1fr}
+ .contact{padding-bottom:72px}form{grid-template-columns:1fr}
  footer{padding-bottom:104px}
  #box img{padding:60px 0}#nx,#pv{top:auto;bottom:10px}
 }
@@ -127,7 +126,7 @@ dialog{border:0;max-width:none;max-height:none;color:inherit}
 .grid figure{grid-column:span 2}.grid figure button{width:100%}.grid figcaption{padding:12px 0 22px}
 #box p{position:absolute;bottom:20px;left:0;right:0;text-align:center;font-size:17px}
 .back{font-size:17px}.back:hover{text-decoration:underline;text-underline-offset:5px}
-.inner main{padding-top:160px;padding-bottom:110px;max-width:900px}.inner h1{font-size:clamp(44px,6vw,72px);letter-spacing:-.02em;margin-bottom:44px}
+.inner main{padding-top:160px;padding-bottom:110px;max-width:900px}.inner h1{font-size:clamp(44px,6vw,72px);font-weight:700;line-height:1;letter-spacing:-.02em;margin-bottom:44px}
 .faq details{border-top:1px solid #cfcfcf}.faq details:last-of-type{border-bottom:1px solid #cfcfcf}
 .faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:24px 0;font-size:23px;font-weight:600}
 .faq summary::-webkit-details-marker{display:none}.faq summary:after{content:"+";font-weight:300;font-size:30px;line-height:1}
@@ -144,7 +143,7 @@ nav.top{display:flex;gap:40px;margin:0 56px 0 auto;font-size:19px;opacity:0;visi
 header.on nav.top{opacity:1;visibility:visible}
 nav.top a{padding:10px 0;border-bottom:1.5px solid transparent;transition:border-color .2s}nav.top a:hover{border-color:currentColor}
 #contact{scroll-margin-top:60px}
-@media(max-width:1060px){nav.top{gap:26px;margin-right:36px}.right .tel{display:none}}
+@media(max-width:1060px){nav.top{gap:26px;margin-right:36px}}
 @media(max-width:820px){nav.top{display:none}#contact{scroll-margin-top:0}}
 .skip{position:fixed;top:-80px;right:24px;z-index:50;background:#fff;color:#141414;padding:12px 20px;font-weight:700}.skip:focus{top:16px}
 .txt h2{font-size:26px;margin:40px 0 10px}.txt p,.txt li{max-width:36em}.txt p+p{margin-top:12px}.txt ul{padding-right:22px}.txt li{margin:6px 0}.txt a[href^=tel],.txt a[href^=mailto],.pn a,.legal a{text-decoration:underline;text-underline-offset:4px}.txt .up{margin-top:48px;color:#5c5c5c;font-size:16px}
