@@ -23,12 +23,13 @@
 <section class="wrap do" id="do"><div class="pic"><img class="a" src="img/h5.webp" loading="lazy" alt="הדמיה של בית לפני הבנייה"><img src="img/site.webp" loading="lazy" alt="ברזל ותבניות באתר בנייה"><img src="img/house.webp" loading="lazy" alt="בית פרטי גמור"></div>
 <div><h2>מה אנחנו נותנים</h2><ul><li><button aria-pressed="true"><b>תקציב</b><span>לפי התוכניות שלך</span></button></li><li><button aria-pressed="false"><b>פיקוח</b><span>בשטח, לאורך הבנייה</span></button></li><li><button aria-pressed="false"><b>מסירה</b><span>עד שהמפתח אצלך</span></button></li></ul></div></section>
 <section class="band"><img src="img/site.webp" loading="lazy" alt=""><p>התקציב הוא<br>רק ההתחלה</p></section>
-<section class="wrap proj" id="projects"><h2>הפרויקטים שלנו</h2>
-<div class="pg" id="g1"><figure data-a="עמק חפר"><button id="eh" aria-label="עמק חפר, לכל התמונות"><img src="img/h1.webp" srcset="img/h1-s.webp 900w,img/h1.webp 2000w" sizes="(max-width:820px) 50vw,33vw" alt="הדמיה של חזית הבית" loading="lazy"></button><figcaption>עמק חפר, הדמיה</figcaption></figure>
-<figure data-a="לב השרון"><div class="soon">תמונה בקרוב</div><figcaption>לב השרון</figcaption></figure>
-<figure data-a="חוף השרון"><div class="soon">תמונה בקרוב</div><figcaption>חוף השרון</figcaption></figure>
-<figure data-a="חדרה"><div class="soon">תמונה בקרוב</div><figcaption>חדרה</figcaption></figure>
-<figure data-a="שדות ים"><div class="soon">תמונה בקרוב</div><figcaption>שדות ים</figcaption></figure></div></section>
+<section class="wrap proj" id="projects"><h2>הפרויקטים שלנו</h2><p class="areas">עמק חפר, לב השרון, חוף השרון, חדרה ושדות ים</p>
+<div class="pg" id="g1"><figure><button id="eh" aria-label="עמק חפר, לכל התמונות"><img src="img/h1.webp" srcset="img/h1-s.webp 900w,img/h1.webp 2000w" sizes="(max-width:820px) 50vw,33vw" alt="הדמיה של חזית הבית" loading="lazy"></button><figcaption>עמק חפר, הדמיה</figcaption></figure>
+<figure><button data-g="a" data-n="8" aria-label="בית עם בריכה, לכל התמונות"><img src="img/p-a1-s.webp" alt="פינת אוכל וסלון פתוחים לבריכה" loading="lazy"></button><figcaption>בית עם בריכה</figcaption></figure>
+<figure><button data-g="b" data-n="4" aria-label="בית עם פרגולה, לכל התמונות"><img src="img/p-b1-s.webp" alt="בית בקומה אחת עם פרגולה ודשא" loading="lazy"></button><figcaption>בית עם פרגולה</figcaption></figure>
+<figure><button data-g="e" data-n="1" aria-label="בטון חשוף, להגדלה"><img src="img/p-e1-s.webp" alt="בית שתי קומות עם בטון חשוף" loading="lazy"></button><figcaption>בטון חשוף</figcaption></figure>
+<figure><button data-g="c" data-n="2" aria-label="מטבח ומדרגות, לכל התמונות"><img src="img/p-c1-s.webp" alt="מטבח לבן פתוח ליד מדרגות" loading="lazy"></button><figcaption>מטבח ומדרגות</figcaption></figure>
+<figure><button data-g="d" data-n="1" aria-label="קיר אבן, להגדלה"><img src="img/p-d1-s.webp" alt="מדרגות לאורך קיר אבן" loading="lazy"></button><figcaption>קיר אבן</figcaption></figure></section>
 <section class="wrap about" id="about"><div><h2>אודות</h2><p class="lead">הסיפור של ארונשטיין מתחיל באדמה ובאנשים.</p>
 <p>עידו ארונשטיין, יליד בית יצחק שבעמק חפר שגדל להורים חקלאים, מביא איתו לכל פרויקט חיבור עמוק לשטח, שורשיות וערכי עבודה פשוטים ובלתי מתפשרים: ישרות, סבלנות, ירידה לפרטים ושמירה אמיתית על האינטרסים של הלקוח.</p>
 <div id="rest" hidden><p>לרשות המשרד למעלה מעשרים שנות ניסיון עשיר בניהול, תיאום ופיקוח של בתים פרטיים, וילות ובתי קיבוץ ברחבי עמק חפר, השרון וחדרה. לאורך השנים ליווה עידו מאות רגעים והחלטות מורכבות בדרך לבית, תוך בניית מוניטין של אמינות, שקיפות מלאה ואיכות ביצוע גבוהה.</p>
@@ -55,6 +56,7 @@ const bt=$$('.do li button'),pc=$$('.pic img');bt.forEach((b,k)=>{const go=()=>{
 let g=[],k=0;const show=n=>{k=(n+g.length)%g.length;$('img',box).src=g[k].src;$('img',box).alt=g[k].alt};
 const open=(list,n,cap)=>{g=list;$('p',box).textContent=cap||'';$('#nx').hidden=$('#pv').hidden=g.length<2;show(n);box.showModal()};
 $('#eh').onclick=()=>open([['h1','חזית הבית'],['h5','צד הבית'],['h4','הסלון'],['h6','הבית מהשביל']].map(([s,a])=>({src:'img/'+s+'.webp',alt:'הדמיה: '+a})),0,'בית פרטי, עמק חפר. הדמיה');
+$$('[data-g]').forEach(b=>b.onclick=()=>open(Array.from({length:+b.dataset.n},(_,i)=>({src:'img/p-'+b.dataset.g+(i+1)+'.webp',alt:$('img',b).alt})),0,b.parentNode.textContent));
 $('#more').onclick=e=>{const r=$('#rest'),o=r.hidden;r.hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'לסגירה':'להמשך קריאה'};
 $('#nx').onclick=()=>show(k+1);$('#pv').onclick=()=>show(k-1);
 box.onkeydown=e=>{if(e.key==='ArrowLeft')show(k+1);if(e.key==='ArrowRight')show(k-1)};
@@ -68,5 +70,5 @@ const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZ
 // projects added in admin.html; if the list cannot be loaded the page simply stays as it is
 fetch(SB_URL+'/rest/v1/landing_projects?select=name,description,images&order=sort.asc,created_at.desc',{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).then(ps=>{
 for(const p of ps){const im=Array.isArray(p.images)?p.images:[];if(!im.length)continue;const f=document.createElement('figure'),b=document.createElement('button'),i=new Image,c=document.createElement('figcaption');
-i.src=im[0];i.alt=p.name;i.loading='lazy';c.textContent=p.name;b.append(i);f.append(b,c);b.onclick=()=>open(im.map(s=>({src:s,alt:p.name})),0,[p.name,p.description].filter(Boolean).join('. '));const o=$$('#g1 figure').find(x=>x.dataset.a===p.name.trim()&&$('.soon',x));o?o.replaceWith(f):$('#g1').append(f)}}).catch(()=>{});
+i.src=im[0];i.alt=p.name;i.loading='lazy';c.textContent=p.name;b.append(i);f.append(b,c);b.onclick=()=>open(im.map(s=>({src:s,alt:p.name})),0,[p.name,p.description].filter(Boolean).join('. '));$('#g1').append(f)}}).catch(()=>{});
 </script></body></html>
