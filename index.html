@@ -63,11 +63,11 @@ const PROJ=[
 {area:'?',title:'קיר אבן',text:'',imgs:P('d',1),alt:'מדרגות לאורך קיר אבן'},
 {area:'?',title:'בטון חשוף',text:'',imgs:P('e',1),alt:'בית שתי קומות עם בטון חשוף'}];
 const area=$('#area');
-const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of [...AREAS,'?']){const ps=PROJ.filter(p=>p.area===a);if(!ps.length&&a==='?')continue;const nm=a==='?'?'פרויקטים נוספים':a;
+const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of AREAS){const ps=PROJ.filter(p=>p.area===a);if(!ps.length&&a==='?')continue;const nm=a==='?'?'פרויקטים נוספים':a;
 const f=document.createElement('figure'),b=document.createElement('button'),i=new Image,c=document.createElement('figcaption');
 if(ps.length){i.src=ps[0].cover||ps[0].imgs[0];i.alt='';i.loading='lazy'}b.setAttribute('aria-label',nm+', '+cnt(ps.length));
 c.innerHTML='<b></b><span></span>';c.firstChild.textContent=nm;c.lastChild.textContent=cnt(ps.length);
-if(ps.length)b.append(i);else b.className='empty'f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
+if(ps.length)b.append(i);else b.className='empty';f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
 const show_area=a=>{$('#at').textContent=a==='?'?'פרויקטים נוספים':a;const l=$('#al');l.textContent='';if(!PROJ.some(p=>p.area===a)){const t=document.createElement('p');t.className='none';t.textContent='הפרויקטים מהאזור יעלו כאן בקרוב.';l.append(t)}
 for(const p of PROJ.filter(p=>p.area===a)){const s=document.createElement('section'),h=document.createElement('h3'),r=document.createElement('div');
 h.textContent=p.title;s.append(h);if(p.text){const t=document.createElement('p');t.textContent=p.text;s.append(t)}r.className='ph';
