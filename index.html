@@ -52,7 +52,8 @@ const bt=$$('.do li button'),pc=$$('.pic img');bt.forEach((b,k)=>{const go=()=>{
 let g=[],k=0;const show=n=>{k=(n+g.length)%g.length;$('img',box).src=g[k].src;$('img',box).alt=g[k].alt};
 const open=(list,n,cap)=>{g=list;$('p',box).textContent=cap||'';$('#nx').hidden=$('#pv').hidden=g.length<2;show(n);box.showModal()};
 // projects by area. area must be one of AREAS; a project with another area (or '?') is not shown
-const AREAS=['עמק חפר','לב השרון','חוף השרון','חדרה','שדות ים'];
+const AREAS=['עמק חפר','לב השרון','חוף השרון','חדרה והסביבה','שדות ים'];
+const cnt=n=>n?(n>1?n+' פרויקטים':'פרויקט אחד'):'בקרוב';
 const P=(k,n)=>Array.from({length:n},(_,i)=>'img/p-'+k+(i+1)+'.webp');
 const PROJ=[
 {area:'עמק חפר',title:'בית פרטי, הדמיה',text:'תקציב מפורט לפי התוכניות, לפני שהבנייה מתחילה.',imgs:['h1','h5','h4','h6'].map(s=>'img/'+s+'.webp'),alt:'הדמיה של בית פרטי'},
@@ -62,12 +63,13 @@ const PROJ=[
 {area:'?',title:'קיר אבן',text:'',imgs:P('d',1),alt:'מדרגות לאורך קיר אבן'},
 {area:'?',title:'בטון חשוף',text:'',imgs:P('e',1),alt:'בית שתי קומות עם בטון חשוף'}];
 const area=$('#area');
-const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of [...AREAS,'?']){const ps=PROJ.filter(p=>p.area===a);if(!ps.length)continue;const nm=a==='?'?'פרויקטים נוספים':a;
+const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of [...AREAS,'?']){const ps=PROJ.filter(p=>p.area===a);if(!ps.length&&a==='?')continue;const nm=a==='?'?'פרויקטים נוספים':a;
 const f=document.createElement('figure'),b=document.createElement('button'),i=new Image,c=document.createElement('figcaption');
-i.src=ps[0].cover||ps[0].imgs[0];i.alt='';i.loading='lazy';b.setAttribute('aria-label',nm+', '+(ps.length>1?ps.length+' פרויקטים':'פרויקט אחד'));
-c.innerHTML='<b></b><span></span>';c.firstChild.textContent=nm;c.lastChild.textContent=ps.length>1?ps.length+' פרויקטים':'פרויקט אחד';
-b.append(i);f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
-const show_area=a=>{$('#at').textContent=a==='?'?'פרויקטים נוספים':a;const l=$('#al');l.textContent='';for(const p of PROJ.filter(p=>p.area===a)){const s=document.createElement('section'),h=document.createElement('h3'),r=document.createElement('div');
+if(ps.length){i.src=ps[0].cover||ps[0].imgs[0];i.alt='';i.loading='lazy'}b.setAttribute('aria-label',nm+', '+cnt(ps.length));
+c.innerHTML='<b></b><span></span>';c.firstChild.textContent=nm;c.lastChild.textContent=cnt(ps.length);
+if(ps.length)b.append(i);else b.className='empty'f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
+const show_area=a=>{$('#at').textContent=a==='?'?'פרויקטים נוספים':a;const l=$('#al');l.textContent='';if(!PROJ.some(p=>p.area===a)){const t=document.createElement('p');t.className='none';t.textContent='הפרויקטים מהאזור יעלו כאן בקרוב.';l.append(t)}
+for(const p of PROJ.filter(p=>p.area===a)){const s=document.createElement('section'),h=document.createElement('h3'),r=document.createElement('div');
 h.textContent=p.title;s.append(h);if(p.text){const t=document.createElement('p');t.textContent=p.text;s.append(t)}r.className='ph';
 p.imgs.forEach((src,n)=>{const b=document.createElement('button'),i=new Image;i.src=src;i.alt=p.alt;i.loading='lazy';b.setAttribute('aria-label','להגדלה');b.append(i);b.onclick=()=>open(p.imgs.map(x=>({src:x,alt:p.alt})),n,(a==='?'?'':a+'. ')+p.title);r.append(b)});
 s.append(r);l.append(s)}area.showModal();area.scrollTop=0};
@@ -84,5 +86,5 @@ const SB_URL='https://knbbbrnwzbkywkrcponi.supabase.co';
 const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtuYmJicm53emJreXdrcmNwb25pIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODA2ODg2MjksImV4cCI6MjA5NjI2NDYyOX0.FQ34u5GL47EemB3ibmZ5EP5mkoSdivvoxPVVRpxZYxw';
 // projects added in admin.html; if the list cannot be loaded the page simply stays as it is
 fetch(SB_URL+'/rest/v1/landing_projects?select=name,description,images&order=sort.asc,created_at.desc',{headers:{apikey:SB_KEY}}).then(r=>r.ok?r.json():[]).then(ps=>{
-for(const p of ps){const im=Array.isArray(p.images)?p.images:[];if(!im.length)continue;const a=AREAS.find(x=>(p.location||p.name||'').includes(x));if(!a)continue;PROJ.push({area:a,title:p.name,text:p.description||'',imgs:im,alt:p.name})}tiles()}).catch(()=>{});
+for(const p of ps){const im=Array.isArray(p.images)?p.images:[];if(!im.length)continue;const a=AREAS.find(x=>(p.location||p.name||'').includes(x.replace(' והסביבה','')));if(!a)continue;PROJ.push({area:a,title:p.name,text:p.description||'',imgs:im,alt:p.name})}tiles()}).catch(()=>{});
 </script></body></html>
