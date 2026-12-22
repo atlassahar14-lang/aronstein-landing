@@ -62,17 +62,24 @@ const PROJ=[
 {area:'?',title:'מטבח ומדרגות',text:'',imgs:P('c',2),alt:'מטבח לבן פתוח ליד מדרגות'},
 {area:'?',title:'קיר אבן',text:'',imgs:P('d',1),alt:'מדרגות לאורך קיר אבן'},
 {area:'?',title:'בטון חשוף',text:'',imgs:P('e',1),alt:'בית שתי קומות עם בטון חשוף'}];
+const LIST={"עמק חפר":[["בית יצחק","בית פרטי","הסתיים"],["בית יצחק","בית פרטי","בשלב תכנון"],["בית יצחק","אומדן תקציב לבית פרטי"],["כפר ויתקין","בית פרטי","הסתיים"],["כפר ויתקין","בית פרטי","בשלב תכנון"],["אליכין","בית פרטי","הסתיים"],["אליכין","בית פרטי","בשלב תכנון"],["כפר חיים","בית פרטי","בשלב תכנון"],["בית הלוי","בית פרטי","בשלב תכנון"],["כפר חוגלה","שיפוץ מבנה ציבור","הסתיים"],["חבצלת השרון","בית פרטי","בביצוע"],["המעפיל","בית פרטי","בביצוע"],["בארותיים","בית פרטי","בביצוע"],["קיבוץ העוגן","בית פרטי"],["קיבוץ העוגן","בית פרטי"],["קיבוץ העוגן","אומדן תקציב לבית פרטי"],["בית חירות","אומדן תקציב לבית פרטי"],["בחן","בית פרטי","הסתיים"],["בחן","אומדן תקציב לבית פרטי"],["הדר עם","אומדן תקציב לבית פרטי"]],"לב השרון":[["בני דרור","בית פרטי","הסתיים"],["בני דרור","בית פרטי","הסתיים"],["בני דרור","בית פרטי","הסתיים"],["בני דרור","בית פרטי","הסתיים"],["בני דרור","בית פרטי","בביצוע"],["בני דרור","אומדן תקציב לבית פרטי"],["בני דרור","אומדן תקציב לבית פרטי"],["בני דרור","אומדן תקציב לבית פרטי"],["נורדיה","בית פרטי","בביצוע"],["אבן יהודה","שני בתים","בביצוע"],["אבן יהודה","בית פרטי","הסתיים"],["אבן יהודה","בית פרטי","בשלב תכנון"]],"חוף השרון":[["בצרה","בית פרטי","הסתיים"],["בצרה","בית פרטי","הסתיים"],["בצרה","בית פרטי","הסתיים"],["בצרה","בית פרטי"],["בני ציון","בית פרטי","הסתיים"],["בני ציון","בית פרטי","הסתיים"],["רשפון","בית פרטי","הסתיים"],["קיבוץ יקום","בית פרטי","הסתיים"],["קיבוץ יקום","בית פרטי","בביצוע"],["חרוצים","בית פרטי","בביצוע"],["חרוצים","בית פרטי"]],"חדרה והסביבה":[["חדרה","בית פרטי","בשלב תכנון"],["עין הים","בית פרטי","הסתיים"],["חדרה והסביבה","בית פרטי","בשלב תכנון"]],"שדות ים":[["קיבוץ שדות ים","מועדון","בביצוע"],["קיבוץ שדות ים","עבודות בבית משפחה","בביצוע"],["קיבוץ שדות ים","עבודות בבית משפחה","בביצוע"],["קיבוץ שדות ים","עבודות בבית משפחה","בביצוע"],["קיבוץ שדות ים","עבודות בבית משפחה","בביצוע"],["קיבוץ שדות ים","עבודות בבית משפחה","בביצוע"],["קיבוץ שדות ים","שיפוץ בית","בביצוע"],["קיבוץ שדות ים","שיפוץ בית","בביצוע"]]};
 const area=$('#area');
-const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of AREAS){const ps=PROJ.filter(p=>p.area===a);if(!ps.length&&a==='?')continue;const nm=a==='?'?'פרויקטים נוספים':a;
+const n_of=a=>PROJ.filter(p=>p.area===a).length+(LIST[a]||[]).length;
+const tiles=()=>{const g=$('#g1');g.textContent='';for(const a of AREAS){const ps=PROJ.filter(p=>p.area===a&&p.imgs.length),n=n_of(a);
 const f=document.createElement('figure'),b=document.createElement('button'),i=new Image,c=document.createElement('figcaption');
-if(ps.length){i.src=ps[0].cover||ps[0].imgs[0];i.alt='';i.loading='lazy'}b.setAttribute('aria-label',nm+', '+cnt(ps.length));
-c.innerHTML='<b></b><span></span>';c.firstChild.textContent=nm;c.lastChild.textContent=cnt(ps.length);
-if(ps.length)b.append(i);else b.className='empty';f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
-const show_area=a=>{$('#at').textContent=a==='?'?'פרויקטים נוספים':a;const l=$('#al');l.textContent='';if(!PROJ.some(p=>p.area===a)){const t=document.createElement('p');t.className='none';t.textContent='הפרויקטים מהאזור יעלו כאן בקרוב.';l.append(t)}
+b.setAttribute('aria-label',a+', '+cnt(n));c.innerHTML='<b></b><span></span>';c.firstChild.textContent=a;c.lastChild.textContent=cnt(n);
+if(ps.length){i.src=ps[0].cover||ps[0].imgs[0];i.alt='';i.loading='lazy';b.append(i)}else{b.className='empty';b.textContent='תמונות בקרוב'}
+f.append(b,c);g.append(f);b.onclick=()=>show_area(a)}};
+const show_area=a=>{$('#at').textContent=a;const l=$('#al');l.textContent='';if(!n_of(a)){const t=document.createElement('p');t.className='none';t.textContent='הפרויקטים מהאזור יעלו כאן בקרוב.';l.append(t)}
 for(const p of PROJ.filter(p=>p.area===a)){const s=document.createElement('section'),h=document.createElement('h3'),r=document.createElement('div');
 h.textContent=p.title;s.append(h);if(p.text){const t=document.createElement('p');t.textContent=p.text;s.append(t)}r.className='ph';
-p.imgs.forEach((src,n)=>{const b=document.createElement('button'),i=new Image;i.src=src;i.alt=p.alt;i.loading='lazy';b.setAttribute('aria-label','להגדלה');b.append(i);b.onclick=()=>open(p.imgs.map(x=>({src:x,alt:p.alt})),n,(a==='?'?'':a+'. ')+p.title);r.append(b)});
-s.append(r);l.append(s)}area.showModal();area.scrollTop=0};
+p.imgs.forEach((src,n)=>{const b=document.createElement('button'),i=new Image;i.src=src;i.alt=p.alt;i.loading='lazy';b.setAttribute('aria-label','להגדלה');b.append(i);b.onclick=()=>open(p.imgs.map(x=>({src:x,alt:p.alt})),n,a+'. '+p.title);r.append(b)});
+s.append(r);l.append(s)}
+const li=LIST[a]||[];if(li.length){const s=document.createElement('section'),h=document.createElement('h3'),u=document.createElement('ul');s.className='all';
+h.textContent='כל הפרויקטים באזור ('+li.length+')';u.className='plist';
+for(const [pl,k,st] of li){const x=document.createElement('li'),b=document.createElement('b'),sp=document.createElement('span');b.textContent=pl;sp.textContent=k;x.append(b,sp);
+if(st){const e=document.createElement('em');e.textContent=st;x.append(e)}u.append(x)}s.append(h,u);l.append(s)}
+area.showModal();area.scrollTop=0};
 tiles();
 $('#more').onclick=e=>{const r=$('#rest'),o=r.hidden;r.hidden=!o;e.target.setAttribute('aria-expanded',o);e.target.textContent=o?'לסגירה':'להמשך קריאה'};
 $('#nx').onclick=()=>show(k+1);$('#pv').onclick=()=>show(k-1);
