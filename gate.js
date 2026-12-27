@@ -1,3 +1,6 @@
+/* own domain: always https (the code gate needs it) */
+if (location.protocol === 'http:' && /(^|\.)aronstein\.co\.il$/.test(location.hostname)) location.replace('https://aronstein.co.il' + location.pathname + location.search + location.hash);
+
 /* Supabase password-reset / sign-in links are forwarded to the management system */
 (function () {
   try {
